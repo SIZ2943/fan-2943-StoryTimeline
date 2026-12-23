@@ -1,0 +1,332 @@
+.timeline-editor {
+  position: fixed;
+  z-index: 2;
+  inset: 4.625rem 0.75rem auto auto;
+  max-width: calc(100vw - 1.5rem);
+  display: grid;
+  justify-items: end;
+  gap: 8px;
+  color: #172033;
+}
+
+.timeline-editor[hidden] {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .timeline-editor {
+    inset-block-start: 7.875rem;
+  }
+}
+
+@media (max-width: 1200px) {
+  .timeline-editor:not([hidden]) + main {
+    --title-space: 10rem;
+  }
+
+  .timeline-editor:not([hidden]) + main .timeline-header {
+    padding-block-end: 4.125rem;
+  }
+}
+
+@media (max-width: 660px) {
+  .timeline-editor:not([hidden]) + main {
+    --title-space: 14rem;
+  }
+
+  .timeline-editor:not([hidden]) + main .timeline-header {
+    padding-block-end: 8.125rem;
+  }
+
+  .timeline-editor .editor-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .timeline-editor .editor-actions button {
+    min-height: 32px;
+    padding-block: 4px;
+    padding-inline: 7px;
+    font-size: 0.8125rem;
+  }
+}
+
+.editor-actions,
+.editor-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.editor-actions {
+  column-gap: 6px;
+}
+
+.editor-status {
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid #e4e7ee;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 0.875rem;
+}
+
+.timeline-track-color-edit {
+  position: absolute;
+  top: calc(50% + var(--entry-track-shift, 0px));
+  left: calc(var(--track-edit-offset) * var(--major-step) + var(--entry-track-run, 0px));
+  width: 12px;
+  height: 16px;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 3px;
+  background: var(--track-change-color);
+  box-shadow: 0 0 0 1px #64748b;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+
+button.timeline-route-end {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+button.timeline-route-end:hover {
+  color: #29466b;
+}
+
+.unknown-songs-add {
+  margin-top: 10px;
+  padding: 5px 9px;
+  border: 1px solid #d4dae6;
+  border-radius: 7px;
+  background: #fff;
+  color: #29466b;
+  font: 650 0.8125rem var(--font-sans);
+  cursor: pointer;
+}
+
+.unknown-songs-add:hover {
+  background: #eef4fb;
+}
+
+.timeline-editor button,
+dialog[data-editor] button {
+  box-sizing: border-box;
+  min-height: 40px;
+  padding: 7px 14px;
+  border: 1px solid #d4dae6;
+  border-radius: 8px;
+  background: #fff;
+  color: #172033;
+  font: 600 0.875rem var(--font-sans);
+  cursor: pointer;
+}
+
+.timeline-editor .editor-primary,
+dialog[data-editor] .editor-primary {
+  border-color: #1d4ed8;
+  background: #1d4ed8;
+  color: #fff;
+}
+
+.timeline-editor [aria-pressed="true"] {
+  border-color: #2563eb;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+dialog[data-editor] {
+  box-sizing: border-box;
+  width: min(27rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 22px;
+  border: 1px solid #d4dae6;
+  border-radius: 14px;
+  color: #172033;
+  box-shadow: 0 12px 42px rgb(23 32 51 / 16%);
+}
+
+dialog[data-editor] [hidden] {
+  display: none;
+}
+
+dialog[data-editor]::backdrop {
+  background: rgb(23 32 51 / 24%);
+}
+
+dialog[data-editor] form {
+  display: grid;
+  gap: 16px;
+}
+
+dialog[data-editor] h1 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+dialog[data-editor] label,
+.editor-field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+#marker-form input:not([type="checkbox"]),
+#marker-form select,
+#marker-form textarea,
+#insert-slot-form input,
+#branch-caption-form input,
+#branch-caption-form select,
+.marker-rich-text {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 40px;
+  padding: 7px 9px;
+  border: 1px solid #d4dae6;
+  border-radius: 6px;
+  background: #fff;
+  color: #172033;
+  font: 1rem var(--font-sans);
+}
+
+#marker-caption-field textarea {
+  resize: vertical;
+}
+
+.marker-rich-text {
+  min-height: 3.4rem;
+  max-height: 9rem;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  resize: vertical;
+  white-space: pre-wrap;
+}
+
+.marker-formatting {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#marker-dialog .marker-formatting button {
+  min-width: 34px;
+  min-height: 34px;
+  padding: 4px 6px;
+  font-weight: 400;
+}
+
+#marker-dialog .marker-formatting button[aria-pressed="true"] {
+  border-color: #7397ef;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+#marker-form .marker-formatting select {
+  width: auto;
+  min-height: 34px;
+  font-size: 0.875rem;
+}
+
+.editor-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+#song-image-preview {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#song-image-preview img {
+  width: 64px;
+  height: 64px;
+  border-radius: 5px;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px var(--song-marker-border);
+}
+
+.song-border-controls {
+  display: flex;
+  align-items: end;
+  gap: 10px;
+}
+
+#marker-form input[name="songBorderColor"] {
+  width: 3.5rem;
+  padding: 4px;
+  cursor: pointer;
+}
+
+#reset-song-border:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+#marker-form .editor-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+#marker-form .editor-toggle input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: #1d4ed8;
+}
+
+#marker-dialog .editor-remove {
+  margin-inline-end: auto;
+  color: #a42029;
+}
+
+#marker-dialog [hidden] {
+  display: none;
+}
+
+button.timeline-event {
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+
+button.timeline-time {
+  cursor: pointer;
+}
+
+button.timeline-divider {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+button.timeline-divider::after {
+  position: absolute;
+  inset-block: var(--divider-line-inset);
+  inset-inline-start: -6px;
+  width: 13px;
+  content: "";
+}
+
+button.timeline-divider:focus-visible .timeline-divider-caption {
+  outline: 2px solid #2563eb;
+  outline-offset: 3px;
+}
+
+main.is-placing,
+main.is-placing .timeline-event,
+main.is-placing .timeline-time,
+main.is-placing .timeline-divider {
+  cursor: crosshair;
+}
